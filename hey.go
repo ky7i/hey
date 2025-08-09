@@ -138,13 +138,16 @@ func main() {
 	}
 
 	url := flag.Args()[0]
+	// Q: value receiver is correct, not point one.
 	method := strings.ToUpper(*m)
 
 	// set content-type
 	header := make(http.Header)
 	header.Set("Content-Type", *contentType)
+	// Q: Is this comment right? I would write 'check whether is header nil'
 	// set any other additional headers
 	if *headers != "" {
+		// Q: Does this messege match an above condition?
 		usageAndExit("Flag '-h' is deprecated, please use '-H' instead.")
 	}
 	// set any other additional repeatable headers
